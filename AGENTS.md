@@ -55,6 +55,7 @@ Shared rules:
 
 This repo follows `~/.agents/STANDARDS.md` (the loop, the gates, the never-list, `/ship`). Below are only this repo's facts and where it is stricter.
 
+- **Stage:** development
 - **A merge to `main` is a production deploy**: Cloudflare Workers Builds builds and deploys every push to `main` (`npm run build`, then `npm run deploy`), no staging. The production URL is `https://voxfordofficial.com` (repo variable `PRODUCTION_URL`); the `workers.dev` URL is off and preview URLs are `noindex`.
 - **Post-merge check**: the `smoke` workflow (`.github/workflows/smoke.yml`) waits for `$PRODUCTION_URL/healthz` to answer 200 with the merged commit. Red, or prod misbehaving after a merge: roll back first, diagnose after.
 - **Rollback**: `npx wrangler rollback` (to the previous version), then a revert PR. Runbook: `docs/deploy-cloudflare.md` → Rollback.
