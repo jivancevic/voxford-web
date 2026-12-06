@@ -1,6 +1,7 @@
 {
   "hook": {
-    "enabled": true
+    "enabled": true,
+    "quiet": true
   },
   "detector": {
     "ignoreRules": [],
