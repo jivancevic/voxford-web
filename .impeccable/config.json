@@ -15,6 +15,24 @@
         ],
         "createdAt": "2026-11-10T16:32:35.593Z",
         "reason": "Brand design philosophy (KB brand/dizajn-filozofija.md: 'u gradijentu koji klizi kroz naslov') and docs/spec.md › Design sanction gradient text as the light primitive; restricted to display sizes"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/SiteFooter.astro"
+        ],
+        "createdAt": "2026-12-06T18:31:26.312Z",
+        "reason": "Agent: the credit's stage-light sweep, decided in #50 (background-clip text with --gradient-credit); docs/spec.md Stage Light Varsity: colours behave as light"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/views/AboutView.astro"
+        ],
+        "createdAt": "2026-12-06T18:31:26.360Z",
+        "reason": "Agent: a 3px stage-light line under each portrait (bottom edge, not a side tab), from #43; docs/spec.md Stage Light Varsity: thin lines of light"
       }
     ]
   }
