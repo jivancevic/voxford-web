@@ -1,4 +1,7 @@
 {
+  "hook": {
+    "enabled": true
+  },
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
