@@ -6,5 +6,13 @@
     "allow": [
       "Bash(gh pr merge --auto --squash)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "timeout": 5, "statusMessage": "Preparing build session",
+      "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook" }] }],
+    "PostToolUse": [{ "matcher": "Edit|Write", "hooks": [{ "type": "command", "timeout": 5, "statusMessage": "Checking UI changes",
+      "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "timeout": 30, "statusMessage": "Design deep pass",
+      "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook" }] }]
   }
 }

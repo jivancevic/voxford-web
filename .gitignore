@@ -28,3 +28,7 @@ npm-debug.log*
 .claude/*
 !.claude/settings.json
 !.dev.vars.example
+
+# impeccable: per-developer state
+.impeccable/hook.cache.json
+.impeccable/config.local.json
