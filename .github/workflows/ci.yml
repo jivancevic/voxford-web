@@ -19,7 +19,7 @@ jobs:
   # `if`, not a workflow path filter (that would leave the required check
   # pending forever). If this job fails, the build runs anyway.
   changes:
-    # A draft runs nothing; /ship marks the PR ready once its review is done (jivancevic/agents#237).
+    # A draft runs nothing; /land marks the PR ready once its review is done (jivancevic/agents#237).
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 5

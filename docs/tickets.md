@@ -1,6 +1,6 @@
 # Tickets: Voxford website v1
 
-Spec: `docs/spec.md`. Each ticket is one PR through `/implement` → `/ship`, in its own worktree. After A merges, B–E run in parallel; F follows them; G waits for the domain decision.
+Spec: `docs/spec.md`. Each ticket is one PR through `/implement` → `/land`, in its own worktree. After A merges, B–E run in parallel; F follows them; G waits for the domain decision.
 
 **Seams that make B–E parallel (built in A):** the design tokens and layout shell; the copy layer (`src/content/` + `src/i18n/`, EN canonical, HR parallel, parity test); the `site-facts` data file (numbers, profiles, members, packages); JSON-LD helpers; and three stub components with fixed props that later tickets fill in without touching their callers — `InquiryCTA` (renders a link to the prefill URL), `ReferencesWall`, `VideoRail`. The inquiry prefill URL contract is in the spec.
 
