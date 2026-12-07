@@ -24,13 +24,13 @@ Build variables (Workers Builds › Settings › Build › Variables): `SITE_URL
 
 ## Ready for auto-merge
 
-STANDARDS' order: this runbook merged, then branch protection with the required checks, then `allow_auto_merge`, then the human's allow entry. Josip runs these; `/ship` merges nothing until all of them read back as below.
+STANDARDS' order: this runbook merged, then branch protection with the required checks, then `allow_auto_merge`, then the human's allow entry. Josip runs these; `/land` merges nothing until all of them read back as below.
 
 ```bash
-# 1. Branch protection: the required checks, no review count (the review is /ship's round 2).
+# 1. Branch protection: the required checks, no review count (the review is /land's round 2).
 #    The second context is the Workers Builds check's exact name, from a PR's checks list
 #    after step 2 of Setup (typically "Workers Builds: voxford-web"). The third is the commit
-#    status /ship's merge-guard mark sets, from any source (app_id -1, read back as null).
+#    status /land's merge-guard mark sets, from any source (app_id -1, read back as null).
 gh api -X PUT repos/jivancevic/voxford-web/branches/main/protection --input - <<'JSON'
 {
   "required_status_checks": { "strict": false, "checks": [
@@ -57,7 +57,7 @@ gh api -X PATCH repos/jivancevic/voxford-web -F allow_auto_merge=true
 }
 ```
 
-Read-back (what `/ship` checks):
+Read-back (what `/land` checks):
 
 ```bash
 gh api repos/jivancevic/voxford-web/branches/main/protection \
