@@ -117,6 +117,26 @@ describe('JSON-LD shapes', () => {
     }
   });
 
+  // Google's thumbnail hint (#125): only the home carries a WebPage, its primary
+  // image is the og:image file (the share photo, a jpg without transparency).
+  it('only the home pages carry a WebPage whose primaryImageOfPage is the og:image', () => {
+    const withWebPage = pages.filter((p) => graphOf(p).some((n) => n['@type'] === 'WebPage'));
+    expect(withWebPage.map((p) => p.path).sort()).toEqual(['/en/', '/hr/']);
+    for (const page of withWebPage) {
+      const node = graphOf(page).find((n) => n['@type'] === 'WebPage') as unknown as {
+        about: { '@id': string };
+        primaryImageOfPage: { '@type': string; url: string; width: number; height: number };
+      };
+      const ogImage = /<meta property="og:image" content="([^"]+)"/.exec(page.html)![1];
+      expect(node.primaryImageOfPage, page.path).toMatchObject({ '@type': 'ImageObject', url: ogImage });
+      expect(node.primaryImageOfPage.url, page.path).toMatch(/\.jpg(\?|$)/);
+      expect(node.primaryImageOfPage.width, page.path).toBeGreaterThan(0);
+      expect(node.primaryImageOfPage.height, page.path).toBeGreaterThan(0);
+      const group = graphOf(page).find((n) => n['@type'] === 'MusicGroup')!;
+      expect(node.about, page.path).toEqual({ '@id': group['@id'] });
+    }
+  });
+
   // The FAQ is a closed-by-default accordion (spec › Acceptance): every answer
   // the FAQPage carries must still be in the HTML, inside its own <details>.
   it('every FAQPage question is a closed <details> in one exclusive group, its answer in the HTML', () => {
