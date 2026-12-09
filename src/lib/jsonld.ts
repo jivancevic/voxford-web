@@ -69,6 +69,26 @@ export function webSiteJsonLd(site: URL, lang: Locale): JsonLdNode {
   };
 }
 
+/** A page of the site, with the image that stands for it (Google's thumbnail reads `primaryImageOfPage`). */
+export function webPageJsonLd(
+  site: URL,
+  lang: Locale,
+  opts: { path: string; name: string; description: string; image: string },
+): JsonLdNode {
+  const url = abs(site, opts.path);
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: LOCALE_META[lang].htmlLang,
+    isPartOf: { '@id': websiteId(site) },
+    about: { '@id': groupId(site) },
+    primaryImageOfPage: { '@type': 'ImageObject', url: opts.image },
+  };
+}
+
 export interface Crumb {
   name: string;
   /** Root-relative path. */
