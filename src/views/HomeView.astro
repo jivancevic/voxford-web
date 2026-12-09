@@ -3,6 +3,7 @@
 // Brief, grammar, feeling curve and score: docs/home/BRIEF.md. Motion:
 // src/scripts/home-stage.ts. Every word and every portrait is in the static
 // HTML; the script only moves light around what is already here.
+import { getImage } from 'astro:assets';
 import { Picture } from 'astro:assets';
 import carolM4a from '@/assets/audio/carol-chord.m4a?url';
 import carolWebm from '@/assets/audio/carol-chord.webm?url';
@@ -14,12 +15,13 @@ import Photo from '@/components/Photo.astro';
 import Pill from '@/components/Pill.astro';
 import ReferencesWall from '@/components/ReferencesWall.astro';
 import VideoRail from '@/components/VideoRail.astro';
-import { HERO_PLANES, PORTRAITS } from '@/data/photos';
+import { HERO_PLANES, PHOTOS, PORTRAITS, SHARE_PHOTO } from '@/data/photos';
 import { GROUP, MEMBERS, NUMBERS, PACKAGES, SIGNATURE_VIDEO } from '@/data/site-facts';
 import { format, getStrings, type Locale } from '@/i18n';
 import { pathFor, type PageKey } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getUpcomingConcerts } from '@/lib/concerts';
+import { webPageJsonLd } from '@/lib/jsonld';
 import { loadPage } from '@/lib/page';
 
 interface Props {
@@ -45,9 +47,22 @@ const otherRooms = (['weddings', 'advent'] as const).map((key) => ({
 const nextConcerts = (await getUpcomingConcerts()).slice(0, 8);
 const portraitCredit = [...new Set(Object.values(PORTRAITS).map((p) => p.credit))].join(', ');
 const [mailBefore = '', mailAfter = ''] = h.encore.mail.split('{email}');
+
+// Google's thumbnail hint (#125): the page's primary image is the share photo,
+// sized exactly as BaseLayout sizes og:image, so both point at the same file.
+const shareSrc = PHOTOS[SHARE_PHOTO].src;
+const shareWidth = Math.min(1200, shareSrc.width);
+const shareHeight = Math.round((shareWidth * 630) / 1200);
+const shareImage = await getImage({ src: shareSrc, width: shareWidth, height: shareHeight, fit: 'cover', format: 'jpg' });
+const webPage = webPageJsonLd(Astro.site!, lang, {
+  path: pathFor(page, lang),
+  name: copy.data.title,
+  description: copy.data.description,
+  image: { url: new URL(shareImage.src, Astro.site!).href, width: shareWidth, height: shareHeight },
+});
 ---
 
-<BaseLayout lang={lang} page={page} title={copy.data.title} description={copy.data.description}>
+<BaseLayout lang={lang} page={page} title={copy.data.title} description={copy.data.description} jsonLd={[webPage]}>
   <!-- 1 · Curiosity: the hall from the pit, in depth planes (parallax on a sticky stage) -->
   <section id="hero" class="hero" data-sc-act="pin" style="--span: 1.7" aria-labelledby="home-title">
     <div class="hero__stage" data-sc-stage>

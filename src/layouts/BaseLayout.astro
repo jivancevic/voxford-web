@@ -11,8 +11,8 @@ import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import { PHOTOS, SHARE_PHOTO, type PhotoKey } from '@/data/photos';
 import { format, getStrings, LOCALE_META, LOCALES, type Locale } from '@/i18n';
-import { alternatesFor, pathFor, type PageKey } from '@/i18n/routes';
-import { musicGroupJsonLd, webPageJsonLd, webSiteJsonLd, type JsonLdNode } from '@/lib/jsonld';
+import { alternatesFor, type PageKey } from '@/i18n/routes';
+import { musicGroupJsonLd, webSiteJsonLd, type JsonLdNode } from '@/lib/jsonld';
 import { canonicalUrl, hreflangAlternates, robotsMeta } from '@/lib/seo';
 import '@/styles/global.css';
 import { THEME_COLOR } from '@/styles/theme';
@@ -58,9 +58,6 @@ const [ogWidth, ogHeight] = Astro.props.ogImage ? [1200, 630] : [photoWidth, pho
 const nodes: JsonLdNode[] = [
   musicGroupJsonLd(site, lang, { description: t.common.meta.defaultDescription, image: photoImage }),
   webSiteJsonLd(site, lang),
-  ...(page === 'home'
-    ? [webPageJsonLd(site, lang, { path: pathFor('home', lang), name: fullTitle, description, image: photoImage })]
-    : []),
   ...jsonLd,
 ];
 ---

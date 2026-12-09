@@ -152,12 +152,19 @@ describe('other builders', () => {
       path: '/en/',
       name: 'Voxford',
       description: 'd',
-      image: 'https://voxford.example/_astro/share.jpg',
+      image: { url: 'https://voxford.example/_astro/share.jpg', width: 1200, height: 630 },
     });
+    expect(node.url).toBe('https://voxford.example/en/');
+    expect(node.about).toEqual({ '@id': groupId(site) });
     expect(node['@id']).toBe('https://voxford.example/en/#webpage');
     expect(node.inLanguage).toBe('en');
     expect(node.isPartOf).toEqual({ '@id': 'https://voxford.example/#website' });
-    expect(node.primaryImageOfPage).toEqual({ '@type': 'ImageObject', url: 'https://voxford.example/_astro/share.jpg' });
+    expect(node.primaryImageOfPage).toEqual({
+      '@type': 'ImageObject',
+      url: 'https://voxford.example/_astro/share.jpg',
+      width: 1200,
+      height: 630,
+    });
   });
 
   it('builds FAQPage questions', () => {

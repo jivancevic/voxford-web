@@ -73,7 +73,7 @@ export function webSiteJsonLd(site: URL, lang: Locale): JsonLdNode {
 export function webPageJsonLd(
   site: URL,
   lang: Locale,
-  opts: { path: string; name: string; description: string; image: string },
+  opts: { path: string; name: string; description: string; image: { url: string; width: number; height: number } },
 ): JsonLdNode {
   const url = abs(site, opts.path);
   return {
@@ -85,7 +85,12 @@ export function webPageJsonLd(
     inLanguage: LOCALE_META[lang].htmlLang,
     isPartOf: { '@id': websiteId(site) },
     about: { '@id': groupId(site) },
-    primaryImageOfPage: { '@type': 'ImageObject', url: opts.image },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: opts.image.url,
+      width: opts.image.width,
+      height: opts.image.height,
+    },
   };
 }
 
